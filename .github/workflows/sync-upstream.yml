@@ -6,17 +6,23 @@ on:
   workflow_dispatch:       # 支持手动触发
 
 permissions:
-  contents: write
+  contents: write          # 必须，允许 GITHUB_TOKEN 推送
 
 jobs:
   sync:
     runs-on: ubuntu-latest
-    if: github.event.repository.fork == true  # 仅在 Fork 仓库中运行
+    if: github.event.repository.fork == true
 
     steps:
-      - uses: wei/git-sync@v3
+      - uses: actions/checkout@v4
         with:
-          source_repo: 'https://github.com/BaaRai/ARTEX.git'  # 正确的上游地址
-          source_branch: 'main'        # 上游默认分支
-          destination_branch: 'main'   # 你的 Fork 分支
-          github_token: ${{ secrets.GITHUB_TOKEN }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Sync fork from BaaRai/ARTEX
+        uses: aormsby/fork-sync-with-upstream-action@v3.4.3
+        with:
+          source_sync_branch: 'main'          # 上游分支
+          target_sync_branch: 'main'          # 你的 Fork 分支
+          upstream_repository: BaaRai/ARTEX   # 正确的上游仓库
+          target_repo_token: ${{ secrets.GITHUB_TOKEN }}
