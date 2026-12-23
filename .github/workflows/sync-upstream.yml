@@ -6,7 +6,7 @@ on:
   workflow_dispatch:       # 支持手动触发
 
 permissions:
-  contents: write          # 必须，允许 GITHUB_TOKEN 推送
+  contents: write
 
 jobs:
   sync:
@@ -22,7 +22,7 @@ jobs:
       - name: Sync fork from BaaRai/ARTEX
         uses: aormsby/fork-sync-with-upstream-action@v3.4.3
         with:
-          source_sync_branch: 'main'          # 上游分支
-          target_sync_branch: 'main'          # 你的 Fork 分支
-          upstream_repository: BaaRai/ARTEX   # 正确的上游仓库
+          upstream_sync_repo: BaaRai/ARTEX      # 正确的参数名
+          upstream_sync_branch: 'main'           # 正确的参数名
+          target_sync_branch: 'main'
           target_repo_token: ${{ secrets.GITHUB_TOKEN }}
