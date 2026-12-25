@@ -25,4 +25,4 @@ jobs:
           upstream_sync_repo: BaaRai/ARTEX      # 正确的参数名
           upstream_sync_branch: 'main'           # 正确的参数名
           target_sync_branch: 'main'
-          target_repo_token: ${{ secrets.GITHUB_TOKEN }}
+          target_repo_token: ${{ secrets.UPSTREAM_SYNC_TOKEN }}
